@@ -1,4 +1,7 @@
-# Smart Inventory · Deber 2 de Bases de Datos (USFQ)
+# Smart Inventory · Deber 3 de Bases de Datos (USFQ)
+Esta rama contiene la entrega del **deber 3**: [informe PDF sobre acceso seguro y auditable](docs/deber3/Informe_Deber3_SmartInventory.pdf). La entrega del **deber 2** se conserva en la [rama main](https://github.com/DanielSalazar0710/SmartInventory/tree/main).
+
+## Implementación base del deber 2
 
 Modelo relacional en PostgreSQL 16 para el inventario de Smart Inventory: lotes, ubicaciones, existencias, movimientos, pedidos, reservas FEFO, proveedores y órdenes de compra, con reglas de integridad hechas cumplir por la base de datos y un experimento de concurrencia reproducible.
 
