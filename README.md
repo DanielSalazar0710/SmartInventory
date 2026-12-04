@@ -83,9 +83,3 @@ psql -d smart_inventory_perf -f benchmarks/explain_antes_despues.sql > evidencia
 | Vistas | `v_stock_disponible`, `v_reposicion_sugerida`, `v_nivel_servicio_mensual` (y dos de conciliación) |
 | Índices | Trazabilidad: 1 274 → 51 páginas leídas (6,5 ms → 0,1 ms); costo de escritura +16 %; un índice descartado por no mejorar el plan |
 | Concurrencia | Sin sobreventa en ningún escenario sobre el modelo; FOR UPDATE atiende los dos pedidos que caben (E2) y rechaza limpio el que no cabe (E3); con 20 clientes, FOR UPDATE 1,17 s y 0 reintentos frente a SERIALIZABLE 3,1 s y 190 reintentos |
-
-## Deber 3
-
-El [informe de acceso seguro y auditable para SmartInventory](docs/deber3/Informe_Deber3_SmartInventory.pdf) compara tres alternativas de acceso para un asistente de reposición, propone controles en PostgreSQL 16 y presenta costos a doce meses, riesgos y efectos sobre el equipo. Incluye la contribución de Andretty Ochoa, Daniel Salazar y Jalil Chano.
-
-El informe es un análisis de aplicabilidad. Los controles del asistente y las pruebas del piloto se proponen para una implementación posterior; no modifican los scripts operativos del deber 2.
