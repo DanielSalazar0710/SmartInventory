@@ -1,5 +1,5 @@
 # Smart Inventory · Deber 3 de Bases de Datos (USFQ)
-Esta rama contiene la entrega del **deber 3**: [informe PDF sobre acceso seguro y auditable](docs/deber3/Informe_Deber3_SmartInventory.pdf). La entrega del **deber 2** se conserva en la [rama main](https://github.com/DanielSalazar0710/SmartInventory/tree/main).
+Esta rama contiene la entrega del **deber 3**: [informe PDF sobre acceso seguro y auditable](docs/deber3/Informe_Deber3_SmartInventory.pdf). La entrega del **deber 2** se conserva en la [rama deber-2](https://github.com/DanielSalazar0710/SmartInventory/tree/deber-2).
 
 ## Implementación base del deber 2
 
