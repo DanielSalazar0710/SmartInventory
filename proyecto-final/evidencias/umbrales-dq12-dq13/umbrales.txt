@@ -1,0 +1,18 @@
+DQ12_conteo_72_delta_2: PASS
+DQ12_conteo_72_delta_3: PASS
+DQ12_conteo_72_delta_-3: PASS
+DQ12_conteo_1000_delta_20: PASS
+DQ12_conteo_1000_delta_21: PASS
+DQ12_conteo_101_delta_3: PASS
+DQ12_conteo_101_delta_4: PASS
+DQ12_conteo_0_delta_2: PASS
+DQ12_conteo_0_delta_3: PASS
+DQ12_sin_conteo_no_detectado: PASS
+DQ12_conteo_antiguo_coincidente_no_detectado: PASS
+DQ13_igual_limite: PASS
+DQ13_un_segundo_despues: PASS
+DQ13_un_segundo_antes: PASS
+DQ13_propuesta_no_aprobada: PASS
+DQ13_recepcion_informada: PASS
+DQ13_fecha_nula_rechazada_por_esquema: PASS
+13/13 OK antes y después. ROLLBACK.

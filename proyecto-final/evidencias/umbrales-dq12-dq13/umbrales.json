@@ -1,0 +1,139 @@
+{
+  "checked_utc": "2026-12-06T20:35:20.508759+00:00",
+  "cases": [
+    {
+      "case": "DQ12_conteo_72_delta_2",
+      "expected_failure": false,
+      "observed_failure": false,
+      "result": "PASS"
+    },
+    {
+      "case": "DQ12_conteo_72_delta_3",
+      "expected_failure": true,
+      "observed_failure": true,
+      "result": "PASS"
+    },
+    {
+      "case": "DQ12_conteo_72_delta_-3",
+      "expected_failure": true,
+      "observed_failure": true,
+      "result": "PASS"
+    },
+    {
+      "case": "DQ12_conteo_1000_delta_20",
+      "expected_failure": false,
+      "observed_failure": false,
+      "result": "PASS"
+    },
+    {
+      "case": "DQ12_conteo_1000_delta_21",
+      "expected_failure": true,
+      "observed_failure": true,
+      "result": "PASS"
+    },
+    {
+      "case": "DQ12_conteo_101_delta_3",
+      "expected_failure": false,
+      "observed_failure": false,
+      "result": "PASS"
+    },
+    {
+      "case": "DQ12_conteo_101_delta_4",
+      "expected_failure": true,
+      "observed_failure": true,
+      "result": "PASS"
+    },
+    {
+      "case": "DQ12_conteo_0_delta_2",
+      "expected_failure": false,
+      "observed_failure": false,
+      "result": "PASS"
+    },
+    {
+      "case": "DQ12_conteo_0_delta_3",
+      "expected_failure": true,
+      "observed_failure": true,
+      "result": "PASS"
+    },
+    {
+      "case": "DQ12_sin_conteo_no_detectado",
+      "expected_failure": false,
+      "observed_failure": false,
+      "result": "PASS"
+    },
+    {
+      "case": "DQ12_conteo_antiguo_coincidente_no_detectado",
+      "expected_failure": false,
+      "observed_failure": false,
+      "result": "PASS"
+    },
+    {
+      "case": "DQ13_igual_limite",
+      "expected_failure": false,
+      "observed_failure": false,
+      "result": "PASS"
+    },
+    {
+      "case": "DQ13_un_segundo_despues",
+      "expected_failure": true,
+      "observed_failure": true,
+      "result": "PASS"
+    },
+    {
+      "case": "DQ13_un_segundo_antes",
+      "expected_failure": false,
+      "observed_failure": false,
+      "result": "PASS"
+    },
+    {
+      "case": "DQ13_propuesta_no_aprobada",
+      "expected_failure": false,
+      "observed_failure": false,
+      "result": "PASS"
+    },
+    {
+      "case": "DQ13_recepcion_informada",
+      "expected_failure": false,
+      "observed_failure": false,
+      "result": "PASS"
+    },
+    {
+      "case": "DQ13_fecha_nula_rechazada_por_esquema",
+      "sqlstate": "23502",
+      "result": "PASS"
+    }
+  ],
+  "passed": 17,
+  "initial_gate": {
+    "dq_01_map_orphan": 0,
+    "dq_02_pending_stale": 0,
+    "dq_03_audit_proposal_gap": 0,
+    "dq_04_priority_completeness": 0,
+    "dq_05_validity_battery_budget": 0,
+    "dq_06_uniqueness_lab_order": 0,
+    "dq_07_completeness_ingest_customer": 0,
+    "dq_08_stock_vs_movements": 0,
+    "dq_09_po_received_without_receipt": 0,
+    "dq_10_packing_integrity": 0,
+    "dq_11_stock_freshness": 0,
+    "dq_12_inventory_physical_accuracy": 0,
+    "dq_13_po_overdue_in_transit": 0
+  },
+  "final_gate": {
+    "dq_01_map_orphan": 0,
+    "dq_02_pending_stale": 0,
+    "dq_03_audit_proposal_gap": 0,
+    "dq_04_priority_completeness": 0,
+    "dq_05_validity_battery_budget": 0,
+    "dq_06_uniqueness_lab_order": 0,
+    "dq_07_completeness_ingest_customer": 0,
+    "dq_08_stock_vs_movements": 0,
+    "dq_09_po_received_without_receipt": 0,
+    "dq_10_packing_integrity": 0,
+    "dq_11_stock_freshness": 0,
+    "dq_12_inventory_physical_accuracy": 0,
+    "dq_13_po_overdue_in_transit": 0
+  },
+  "row_changes": "ROLLBACK",
+  "result": "PASS"
+}

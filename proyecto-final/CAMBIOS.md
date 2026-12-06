@@ -1,5 +1,12 @@
 # Cambios sobre el paquete base
 
+## Bloque de Jalil Chano (6 de diciembre)
+
+- `README.md`: los 13 controles agrupados por dimensión de calidad, con el límite de cada uno.
+- `checks/dq_12` y `checks/dq_13`: comentarios con el umbral estricto y ejemplos de frontera; las consultas no cambian.
+- `ci/verify_umbrales_dq12_dq13.py`: 17 casos de frontera contra PostgreSQL con datos sintéticos y rollback (17 PASS, 13/13 OK antes y después; `evidencias/umbrales-dq12-dq13/`).
+- `notas/Exposicion_Jalil_Chano.md`: guion de las diapositivas 6-8 y 15-16 y preguntas del bloque.
+
 ## Ajustes tras la verificación final en Windows (6 de diciembre)
 
 - `scripts/windows/bd.ps1`: se detiene si falla un servicio, propaga los errores de SQL, exige los 13 controles y devuelve código 1 cuando el gate falla.

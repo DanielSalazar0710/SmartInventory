@@ -32,6 +32,27 @@ Añadimos **DQ-12** (saldo del sistema contra conteo físico) y **DQ-13** (compr
 - Sensibilidad: el 12 % de falta de producto baja a 4 % si el comprador manual no tiene sesgo, y el ahorro de la reposición cae de +214 a +10 USD/mes. Todas las cifras de ahorro son de simulación.
 - Encontramos y corregimos 6 fallas del paquete base al ejecutarlo contra PostgreSQL real (ver `CAMBIOS.md`).
 
+## Controles por dimensión de calidad
+
+Cada consulta devuelve las filas que incumplen su regla. Cero filas significa
+que no encontró una infracción en los datos evaluados; una tabla vacía también
+puede producir ese resultado.
+
+| Dimensión | Controles | Qué comprueban | Límite relevante |
+|---|---|---|---|
+| Completitud | DQ-04, DQ-07 | Prioridad calculable para cada cliente mapeado; mapa para cada pedido ingerido | DQ-07 no valida que la correspondencia comercial sea correcta |
+| Validez y exactitud | DQ-05, DQ-10, DQ-12 | Costo frente a presupuesto y número de paradas; capacidad/volumen de cajas; saldo frente al último conteo | DQ-12 omite SKU sin conteo y no exige actualidad del conteo |
+| Unicidad | DQ-06 | Pedido presente en más de una propuesta pendiente o aprobada | No examina propuestas ya ejecutadas o rechazadas |
+| Consistencia y trazabilidad | DQ-01, DQ-03, DQ-08, DQ-09 | Mapa contra maestro; evento de creación contra propuesta; saldo contra movimientos; compra recibida contra recepción | No prueba el significado del mapa ni detecta toda divergencia entre memoria y base |
+| Actualidad | DQ-02, DQ-11, DQ-13 | Pendiente >24 h; saldo >48 h con compra abierta; compra aprobada fuera de fecha más plazo | DQ-13 detecta la compra vencida, pero no la retira del stock proyectado |
+
+DQ-12 falla solo cuando `abs(saldo-conteo) > max(2, ceil(0.02*conteo))`.
+DQ-13 exige `expected_at < now() - lead_time_days`, estado `APPROVED` y recepción
+nula. Son umbrales estrictos: la igualdad no falla. Detener el agente por SKU o
+descontar compras vencidas son políticas pendientes de integrar.
+
+Los 17 casos de frontera de DQ-12 y DQ-13 están en `ci/verify_umbrales_dq12_dq13.py` y su salida en [`evidencias/umbrales-dq12-dq13/`](evidencias/umbrales-dq12-dq13/).
+
 ## Cómo reproducirlo
 
 ```bash
@@ -63,5 +84,6 @@ proyecto-final/
 │     ├─ checks/       dq_01..dq_13 (12 y 13 son nuevos)
 │     ├─ demo/         romper y reparar cada falla de la demostración
 │     └─ grafana/      tablero de gobierno del dato
+├─ notas/            notas de exposición por bloque
 ├─ CAMBIOS.md · GUIA_DEMO.md · DECLARACION_USO_IA.md
 ```
