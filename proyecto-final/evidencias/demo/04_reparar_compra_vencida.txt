@@ -1,0 +1,5 @@
+$ psql < 04_reparar_compra_vencida.sql
+UPDATE 1
+
+$ make db-check
+(resto de controles OK)

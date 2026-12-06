@@ -1,0 +1,17 @@
+$ psql < 05_privilegios_agente.sql
+SET
+ conectado_como 
+----------------
+ lp_agent
+(1 row)
+
+ERROR:  permission denied for table audit_event
+ERROR:  permission denied for table audit_event
+ERROR:  permission denied for table proposal
+ERROR:  permission denied for schema inv
+LINE 1: UPDATE inv.stock_level SET on_hand = 9999;
+               ^
+INSERT 0 1
+RESET
+ERROR:  inv.stock_movement es de solo inserción: compense con un movimiento nuevo
+CONTEXT:  PL/pgSQL function inv.forbid_change() line 3 at RAISE

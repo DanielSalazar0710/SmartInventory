@@ -1,0 +1,7 @@
+$ psql < 03_romper_cliente_sin_mapear.sql
+INSERT 0 1
+
+$ make db-check
+FALLA  checks/dq_07_completeness_ingest_customer.sql
+         LP-DEMO99|Minimarket La Floresta
+(resto de controles OK)

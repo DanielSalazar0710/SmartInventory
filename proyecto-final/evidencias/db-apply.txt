@@ -1,0 +1,12 @@
+>> sql/10_proposal_stop.sql
+NOTICE:  relation "proposal_stop" already exists, skipping
+NOTICE:  relation "proposal_stop_code_idx" already exists, skipping
+>> sql/11_mart_agent.sql
+NOTICE:  schema "mart_agent" already exists, skipping
+>> sql/12_lab_ingest.sql
+NOTICE:  relation "lab_order" already exists, skipping
+NOTICE:  relation "lab_order_customer_idx" already exists, skipping
+>> sql/14_inventory_chain.sql
+NOTICE:  trigger "stock_movement_append_only" for relation "inv.stock_movement" does not exist, skipping
+>> sql/15_inventory_seed.sql
+>> sql/13_privilege_tests.sql

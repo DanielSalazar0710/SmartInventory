@@ -1,0 +1,21 @@
+== seed
+ Container logistpulse-final-minio-init-1 Waiting 
+ Container logistpulse-final-postgres-1 Healthy 
+ Container logistpulse-final-minio-init-1 Exited 
+ Container logistpulse-final-seed-run-1346c8873d21 Creating 
+ Container logistpulse-final-seed-run-1346c8873d21 Created 
+[seed] pedidos=4000 despachos=3930 (entregados=3754) items=11741 reseñas=718 clima=459 vehículos=21
+== etl
+ Container logistpulse-final-postgres-1 Waiting 
+ Container logistpulse-final-postgres-1 Healthy 
+ Container logistpulse-final-minio-init-1 Exited 
+ Container logistpulse-final-etl-run-6248446bb2bb Creating 
+ Container logistpulse-final-etl-run-6248446bb2bb Created 
+[etl] staging(zonas=10, sla=4, clima=459) -> dw.fact_shipment=3869 (entregados=3754, en tránsito=31) -> parquet curated filas=3869
+== ml
+ Container logistpulse-final-minio-init-1 Waiting 
+ Container logistpulse-final-postgres-1 Healthy 
+ Container logistpulse-final-minio-init-1 Exited 
+ Container logistpulse-final-ml-run-c03ef4918d77 Creating 
+ Container logistpulse-final-ml-run-c03ef4918d77 Created 
+[ml] hgb-20261206-1903: AUC=0.672 tasa de atraso=15.5% | despachos puntuados en tránsito=31

@@ -1,0 +1,6 @@
+$ psql < 06_autoaprobacion_agente.sql
+BEGIN
+SET
+ERROR:  decisión rechazada: "lp_agent" no es un aprobador registrado y activo
+CONTEXT:  PL/pgSQL function fn_check_approver() line 5 at RAISE
+ROLLBACK

@@ -1,0 +1,13 @@
+$ psql < 01_romper_recepcion_duplicada.sql
+INSERT 0 1
+UPDATE 1
+ sku_code | saldo_sistema | conteo_fisico | diferencia 
+----------+---------------+---------------+------------
+ SKU-01   |           102 |            72 |         30
+(1 row)
+
+
+$ make db-check
+FALLA  checks/dq_12_inventory_physical_accuracy.sql
+         SKU-01|102|72|30|41.7
+(resto de controles OK)

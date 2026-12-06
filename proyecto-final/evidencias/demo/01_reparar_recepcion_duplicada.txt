@@ -1,0 +1,11 @@
+$ psql < 01_reparar_recepcion_duplicada.sql
+INSERT 0 1
+UPDATE 1
+ sku_code | saldo_sistema | conteo_fisico | diferencia 
+----------+---------------+---------------+------------
+ SKU-01   |            72 |            72 |          0
+(1 row)
+
+
+$ make db-check
+(resto de controles OK)

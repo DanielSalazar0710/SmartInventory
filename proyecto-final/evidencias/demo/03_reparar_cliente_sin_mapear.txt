@@ -1,0 +1,5 @@
+$ psql < 03_reparar_cliente_sin_mapear.sql
+INSERT 0 1
+
+$ make db-check
+(resto de controles OK)

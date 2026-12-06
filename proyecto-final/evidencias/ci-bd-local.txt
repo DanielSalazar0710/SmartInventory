@@ -1,0 +1,1 @@
+Flujo de ci-bd reproducido a mano sobre un PostgreSQL 16 vacío: init del lakehouse + seed_minimal + db_apply + db_check (13 OK) + e2e_pg.py -> e2e_pg OK

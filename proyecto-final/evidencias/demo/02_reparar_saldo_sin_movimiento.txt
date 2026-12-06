@@ -1,0 +1,5 @@
+$ psql < 02_reparar_saldo_sin_movimiento.sql
+UPDATE 1
+
+$ make db-check
+(resto de controles OK)

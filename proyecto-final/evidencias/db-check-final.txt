@@ -1,0 +1,13 @@
+OK     checks/dq_01_map_orphan.sql
+OK     checks/dq_02_pending_stale.sql
+OK     checks/dq_03_audit_proposal_gap.sql
+OK     checks/dq_04_priority_completeness.sql
+OK     checks/dq_05_validity_battery_budget.sql
+OK     checks/dq_06_uniqueness_lab_order.sql
+OK     checks/dq_07_completeness_ingest_customer.sql
+OK     checks/dq_08_stock_vs_movements.sql
+OK     checks/dq_09_po_received_without_receipt.sql
+OK     checks/dq_10_packing_integrity.sql
+OK     checks/dq_11_stock_freshness.sql
+OK     checks/dq_12_inventory_physical_accuracy.sql
+OK     checks/dq_13_po_overdue_in_transit.sql

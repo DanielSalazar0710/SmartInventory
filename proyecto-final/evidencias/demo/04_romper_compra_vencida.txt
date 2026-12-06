@@ -1,0 +1,7 @@
+$ psql < 04_romper_compra_vencida.sql
+UPDATE 1
+
+$ make db-check
+FALLA  checks/dq_13_po_overdue_in_transit.sql
+         2|SKU-04|20|2026-12-01 19:07:28.80675+00|2
+(resto de controles OK)

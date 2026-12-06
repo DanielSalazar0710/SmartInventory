@@ -1,0 +1,20 @@
+$ curl -X POST -H "X-Approver: intruso" localhost:8090/proposals/7f367d4959e5/approve
+{"proposal_id": "7f367d4959e5", ... "status": "EXECUTED", "decided_by": "intruso", "detail": {"mode": "dry-run", ...}}
+
+# registro del agente
+[audit] sumidero falló: decisión rechazada: "intruso" no es un aprobador registrado y activo
+CONTEXT:  PL/pgSQL function fn_check_approver() line 5 at RAISE
+--
+[audit] sumidero falló: new row for relation "proposal" violates check constraint "proposal_check1"
+
+$ psql -c "select proposal_id, status, decided_by from agent.proposal where proposal_id = '7f367d4959e5'"
+ proposal_id  |      status      | decided_by 
+--------------+------------------+------------
+ 7f367d4959e5 | PENDING_APPROVAL | 
+(1 row)
+
+       kind       | count 
+------------------+-------
+ proposal_created |     1
+(1 row)
+
