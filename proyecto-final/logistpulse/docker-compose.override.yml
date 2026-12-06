@@ -1,7 +1,11 @@
-# Ajuste para levantar el stack hoy: minio/minio y minio/mc ya no se publican en Docker Hub;
-# se usan las réplicas pgsty/minio y pgsty/mc. Docker Compose carga este archivo automáticamente.
+# Ajustes para levantar el stack hoy:
+# - minio/minio y minio/mc ya no se publican en Docker Hub: se usan las réplicas pgsty/minio y pgsty/mc.
+# - Grafana del lakehouse monta también el tablero de Bases de Datos (deberes/bases-de-datos/grafana/agent_kpis.json).
 services:
   minio:
     image: pgsty/minio:latest
   minio-init:
     image: pgsty/mc:latest
+  grafana:
+    volumes:
+      - ./deberes/bases-de-datos/grafana:/var/lib/grafana/dashboards-bd:ro

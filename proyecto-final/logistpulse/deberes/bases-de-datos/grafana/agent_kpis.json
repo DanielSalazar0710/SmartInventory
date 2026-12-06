@@ -1,104 +1,700 @@
 {
-  "title": "LOGISTPULSE · KPIs del agente (BD)",
+  "title": "LOGISTPULSE · Gobierno del dato y KPIs del agente (BD)",
   "uid": "lp-agent-kpis",
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "editable": true,
   "time": {
-    "from": "now-30d",
+    "from": "now-1h",
     "to": "now"
   },
+  "refresh": "10s",
   "tags": [
     "logistpulse",
-    "agent"
+    "agent",
+    "data-trust-gate"
   ],
   "panels": [
     {
       "id": 1,
-      "type": "timeseries",
-      "title": "Tasa de aceptación",
+      "type": "stat",
+      "title": "Data Trust Gate: controles en OK",
       "gridPos": {
-        "h": 8,
-        "w": 8,
+        "h": 5,
+        "w": 6,
         "x": 0,
         "y": 0
       },
       "datasource": {
-        "type": "postgres",
-        "uid": "lakehouse"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "percent"
-        },
-        "overrides": []
+        "type": "grafana-postgresql-datasource",
+        "uid": "lp-pg"
       },
       "targets": [
         {
           "refId": "A",
-          "format": "time_series",
+          "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT day::timestamptz AS time, acceptance_rate AS \"Tasa de aceptación\" FROM mart_agent.kpis WHERE $__timeFilter(day) ORDER BY 1"
+          "editorMode": "code",
+          "rawSql": "SELECT count(*) FILTER (WHERE estado='OK') AS \"Controles en OK\" FROM mart_agent.v_dq_latest",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "lp-pg"
+          }
         }
-      ]
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: de 13",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 13
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto"
+      },
+      "description": "Resultado de la última corrida de make db-check. Si un control falla, el agente no debe proponer sobre ese dato."
     },
     {
       "id": 2,
-      "type": "timeseries",
-      "title": "Participación de fallback",
+      "type": "stat",
+      "title": "Controles en falla",
       "gridPos": {
-        "h": 8,
-        "w": 8,
-        "x": 8,
+        "h": 5,
+        "w": 6,
+        "x": 6,
         "y": 0
       },
       "datasource": {
-        "type": "postgres",
-        "uid": "lakehouse"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "percent"
-        },
-        "overrides": []
+        "type": "grafana-postgresql-datasource",
+        "uid": "lp-pg"
       },
       "targets": [
         {
           "refId": "A",
-          "format": "time_series",
+          "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT day::timestamptz AS time, fallback_share AS \"Participación de fallback\" FROM mart_agent.kpis WHERE $__timeFilter(day) ORDER BY 1"
+          "editorMode": "code",
+          "rawSql": "SELECT count(*) FILTER (WHERE estado='FALLA') AS \"En falla\" FROM mart_agent.v_dq_latest",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "lp-pg"
+          }
         }
-      ]
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
     },
     {
       "id": 3,
-      "type": "timeseries",
-      "title": "Uso del presupuesto de batería",
+      "type": "stat",
+      "title": "Exactitud de inventario (SKU dentro de tolerancia)",
       "gridPos": {
-        "h": 8,
-        "w": 8,
-        "x": 16,
+        "h": 5,
+        "w": 6,
+        "x": 12,
         "y": 0
       },
       "datasource": {
-        "type": "postgres",
-        "uid": "lakehouse"
+        "type": "grafana-postgresql-datasource",
+        "uid": "lp-pg"
       },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT round(100.0*count(*) FILTER (WHERE abs(diferencia) <= greatest(2, ceil(0.02*counted_qty)))/NULLIF(count(*),0),1) AS \"Exactitud\" FROM mart_ops.v_inventory_accuracy WHERE counted_qty IS NOT NULL",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "lp-pg"
+          }
+        }
+      ],
       "fieldConfig": {
         "defaults": {
-          "unit": "percent"
+          "unit": "percent",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 95
+              },
+              {
+                "color": "green",
+                "value": 98
+              }
+            ]
+          }
         },
         "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto"
+      },
+      "description": "DQ-12: porcentaje de SKU cuyo saldo del sistema coincide con el último conteo físico (tolerancia 2 % o 2 unidades)."
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Tasa de aceptación de propuestas",
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 18,
+        "y": 0
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "lp-pg"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT COALESCE(round(100.0*count(*) FILTER (WHERE status IN ('APPROVED','EXECUTED'))/NULLIF(count(*) FILTER (WHERE status<>'PENDING_APPROVAL'),0),1),0) AS \"Aceptación\" FROM agent.proposal",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "lp-pg"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 70
+              },
+              {
+                "color": "green",
+                "value": 90
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto"
+      },
+      "description": "Propuestas aprobadas sobre propuestas decididas por una persona. Si baja de 90 % el nivel 2 no es seguro."
+    },
+    {
+      "id": 5,
+      "type": "table",
+      "title": "Data Trust Gate · última corrida",
+      "gridPos": {
+        "h": 10,
+        "w": 10,
+        "x": 0,
+        "y": 5
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "lp-pg"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT control AS \"Control\", estado AS \"Estado\", failing_rows AS \"Filas en falla\" FROM mart_agent.v_dq_latest ORDER BY control",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "lp-pg"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estado"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "OK": {
+                        "color": "green",
+                        "index": 0
+                      },
+                      "FALLA": {
+                        "color": "red",
+                        "index": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Control"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 300
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Caso"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 290
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Corrida"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsLocal"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {}
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Historial de calidad: filas en falla por control",
+      "gridPos": {
+        "h": 10,
+        "w": 14,
+        "x": 10,
+        "y": 5
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "lp-pg"
       },
       "targets": [
         {
           "refId": "A",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT day::timestamptz AS time, avg_budget_use AS \"Uso del presupuesto de batería\" FROM mart_agent.kpis WHERE $__timeFilter(day) ORDER BY 1"
+          "editorMode": "code",
+          "rawSql": "SELECT run_at AS time, control AS metric, failing_rows AS value FROM mart_agent.dq_result WHERE $__timeFilter(run_at) ORDER BY 1",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "lp-pg"
+          }
         }
-      ]
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "pointSize": 6,
+            "showPoints": "always"
+          }
+        },
+        "overrides": []
+      },
+      "options": {},
+      "timeFrom": "20m"
+    },
+    {
+      "id": 7,
+      "type": "table",
+      "title": "Línea base de los 3 KPIs (SIMULACIÓN, make autonomia / make cadena)",
+      "gridPos": {
+        "h": 8,
+        "w": 14,
+        "x": 0,
+        "y": 15
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "lp-pg"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT fuente AS \"Fuente\", caso AS \"Caso\", despachos_fallidos AS \"Despachos fallidos %\", sla_a_tiempo AS \"SLA a tiempo %\", horas_persona_dia AS \"Horas-persona/día\", costo_dia_usd AS \"Costo/día USD\" FROM mart_agent.kpi_baseline ORDER BY fuente, caso",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "lp-pg"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Control"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 300
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Caso"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 290
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Corrida"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsLocal"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {},
+      "description": "Cifras simuladas con supuestos. Se reemplazan por 4 semanas de medición real antes de hablar de ahorro."
+    },
+    {
+      "id": 8,
+      "type": "table",
+      "title": "Inventario: saldo del sistema vs conteo físico (DQ-12)",
+      "gridPos": {
+        "h": 8,
+        "w": 10,
+        "x": 14,
+        "y": 15
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "lp-pg"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT sku_code AS \"SKU\", on_hand AS \"Saldo sistema\", counted_qty AS \"Conteo físico\", diferencia AS \"Diferencia\", desvio_pct AS \"Desvío %\" FROM mart_ops.v_inventory_accuracy ORDER BY abs(diferencia) DESC NULLS LAST, sku_code",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "lp-pg"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Diferencia"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 3
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Control"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 300
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Caso"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 290
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Corrida"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsLocal"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {}
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Tasa de aceptación (por día)",
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 0,
+        "y": 23
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "lp-pg"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT day::timestamptz AS time, acceptance_rate AS \"Tasa de aceptación\" FROM mart_agent.kpis WHERE $__timeFilter(day) ORDER BY 1",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "lp-pg"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 60
+          }
+        },
+        "overrides": []
+      },
+      "options": {},
+      "timeFrom": "7d"
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "Participación de fallback (por día)",
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 8,
+        "y": 23
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "lp-pg"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT day::timestamptz AS time, fallback_share AS \"Participación de fallback\" FROM mart_agent.kpis WHERE $__timeFilter(day) ORDER BY 1",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "lp-pg"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 60
+          }
+        },
+        "overrides": []
+      },
+      "options": {},
+      "timeFrom": "7d"
+    },
+    {
+      "id": 11,
+      "type": "timeseries",
+      "title": "Uso del presupuesto de batería (por día)",
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 16,
+        "y": 23
+      },
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "lp-pg"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT day::timestamptz AS time, avg_budget_use AS \"Uso del presupuesto de batería\" FROM mart_agent.kpis WHERE $__timeFilter(day) ORDER BY 1",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "lp-pg"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 60
+          }
+        },
+        "overrides": []
+      },
+      "options": {},
+      "timeFrom": "7d"
     }
   ]
 }
