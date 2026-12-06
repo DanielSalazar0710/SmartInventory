@@ -1,0 +1,7 @@
+# Ajuste para levantar el stack hoy: minio/minio y minio/mc ya no se publican en Docker Hub;
+# se usan las réplicas pgsty/minio y pgsty/mc. Docker Compose carga este archivo automáticamente.
+services:
+  minio:
+    image: pgsty/minio:latest
+  minio-init:
+    image: pgsty/mc:latest

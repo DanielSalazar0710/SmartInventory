@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 PSQL="${PSQL:-psql -h localhost -U lp -d logistpulse}"
 fail=0
 for f in checks/dq_*.sql; do
-  out=$($PSQL -v ON_ERROR_STOP=1 -tA -f "$f" 2>&1) || { echo "ERROR  $f"; echo "$out"; fail=1; continue; }
+  out=$($PSQL -v ON_ERROR_STOP=1 -tA < "$f" 2>&1) || { echo "ERROR  $f"; echo "$out"; fail=1; continue; }
   if [ -n "$out" ]; then echo "FALLA  $f"; echo "$out" | head -5 | sed 's/^/         /'; fail=1; else echo "OK     $f"; fi
 done
 exit $fail
