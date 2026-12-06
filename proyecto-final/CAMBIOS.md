@@ -1,5 +1,12 @@
 # Cambios sobre el paquete base
 
+## Ajustes tras la verificación final en Windows (6 de diciembre)
+
+- `scripts/windows/bd.ps1`: se detiene si falla un servicio, propaga los errores de SQL, exige los 13 controles y devuelve código 1 cuando el gate falla.
+- `demo/06_autoaprobacion_agente.sql`: crea una propuesta pendiente dentro de la transacción y la revierte. En una base recién preparada no había pendientes, y el `UPDATE 0` no demostraba nada.
+- `ci/verify_demo.py`: repite la demo completa con aserciones (predicción, reparación, permisos reales y gate final). `ci/verify_agent_limits.py` reproduce los límites del agente señalados en el informe.
+- Evidencia de esa corrida en `evidencias/cierre-2026-12-06/`.
+
 El enunciado aclara que el SQL del paquete solo se había validado en sintaxis (pglast) y nunca contra un PostgreSQL real. Lo ejecutamos el 6 de diciembre de 2026 sobre el lakehouse en Docker (PostgreSQL 16) y estos son los cambios que hicimos. Todos los scripts siguen siendo idempotentes: `make db-apply` se puede repetir.
 
 ## Correcciones (fallaban al ejecutar)

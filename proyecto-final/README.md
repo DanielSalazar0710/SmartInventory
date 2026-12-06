@@ -8,6 +8,8 @@ Universidad San Francisco de Quito · Bases de Datos · 6 de diciembre de 2026
 
 ## Entregables
 
+**Verificación final en el PC de Daniel:** [evidencias/cierre-2026-12-06](evidencias/cierre-2026-12-06/).
+
 | Entregable | Archivo |
 |---|---|
 | Informe de análisis estratégico (4 págs + reflexión sobre el Deber 3 + anexos de evidencia) | [`entregables/Informe_ProyectoFinal_LogistPulse.pdf`](entregables/Informe_ProyectoFinal_LogistPulse.pdf) |
@@ -20,13 +22,13 @@ Universidad San Francisco de Quito · Bases de Datos · 6 de diciembre de 2026
 
 ## Decisión en una línea
 
-Añadimos **DQ-12** (saldo del sistema contra conteo físico) y **DQ-13** (compra vencida que sigue contando como stock en camino) al Data Trust Gate. Si DQ-12 falla, el agente se detiene para ese SKU. Si falla DQ-13, se degrada y avisa. Mantenemos el **nivel 1 de autonomía**, coherente con el Deber 3, con condiciones medibles para subir al nivel 2.
+Añadimos **DQ-12** (saldo del sistema contra conteo físico) y **DQ-13** (compra vencida que sigue contando como stock en camino) al Data Trust Gate. La política propuesta es detenerse para ese SKU cuando falla DQ-12 y degradarse y avisar cuando falla DQ-13. **El agente actual no consulta el gate ni aplica esas acciones automáticamente**: falta integrar esa política. Mantenemos el **nivel 1 de autonomía** como recomendación, coherente con el Deber 3.
 
 ## Resultados principales
 
 - `make db-check`: **13 de 13 controles en OK** (los 11 del paquete más los 2 nuevos).
 - En la demo, una recepción duplicada dejó DQ-08 en OK y solo **DQ-12** la detectó (saldo 102 frente a conteo 72).
-- El rol del agente no puede borrar ni modificar la auditoría, y tampoco aprobarse a sí mismo.
+- El rol del agente no puede borrar ni modificar la auditoría. Se rechaza `decided_by='lp_agent'`, pero puede suplantar el identificador de un aprobador registrado; la separación de roles sigue pendiente.
 - Sensibilidad: el 12 % de falta de producto baja a 4 % si el comprador manual no tiene sesgo, y el ahorro de la reposición cae de +214 a +10 USD/mes. Todas las cifras de ahorro son de simulación.
 - Encontramos y corregimos 6 fallas del paquete base al ejecutarlo contra PostgreSQL real (ver `CAMBIOS.md`).
 
@@ -41,6 +43,13 @@ make cadena && make autonomia      # cifras del laboratorio de decisión
 ```
 
 En Windows sin `make`: `.\scripts\windows\bd.ps1` (ver `GUIA_DEMO.md`).
+
+La verificación completa de fallas y reparaciones está en
+`logistpulse/deberes/bases-de-datos/ci/verify_demo.py`; requiere Python con
+`psycopg2-binary` y el lakehouse sintético preparado. Los códigos de salida del
+atajo PowerShell son ahora `0` para gate sano y `1` para fallas.
+
+El flujo `ci-bd` del paquete está dentro de `logistpulse/.github/` y GitHub no lo ejecuta desde ahí. Por eso añadimos en la raíz del repositorio `.github/workflows/ci-proyecto-final-bd.yml`, que hace lo mismo (esquema, Data Trust Gate e integración con el agente contra PostgreSQL 16) y corre en cada push a esta carpeta.
 
 ## Estructura
 

@@ -1,5 +1,7 @@
 # Guía de la demostración en vivo (4 minutos)
 
+Todos los datos son sintéticos. Los controles detectan los errores; el agente actual todavía no consulta el gate para bloquear propuestas (es la política que recomendamos integrar).
+
 Corremos la demo sobre el lakehouse en Docker (PostgreSQL 16 + Grafana). No hace falta levantar el laboratorio Java: para Bases de Datos basta con el lakehouse.
 
 ## Antes de la exposición (unos 15 minutos, una sola vez)
@@ -50,7 +52,10 @@ Al terminar, dejar todo limpio para las preguntas: `03_reparar_cliente_sin_mapea
 
 - Docker no responde: mostrar las capturas del anexo A del informe (son de la misma secuencia).
 - Un control sale distinto de lo predicho: decirlo y explicar por qué. La rúbrica premia "no lo sé, lo verificaría así…".
-- Para volver a empezar desde cero: `docker compose down -v` y repetir la preparación.
+- Para reiniciar los servicios conservando datos: `docker compose stop` y
+  `docker compose up -d postgres minio minio-init grafana`. Para recuperar una
+  falla de la demo, ejecutar su archivo de reparación y repetir `check`.
+  No borrar volúmenes como solución rutinaria: contienen la base y las evidencias.
 
 ## Las otras fallas preparadas (para preguntas)
 
@@ -60,3 +65,26 @@ Al terminar, dejar todo limpio para las preguntas: `03_reparar_cliente_sin_mapea
 | `04_romper_compra_vencida.sql` | DQ-13 (compra aprobada que no llegó) |
 
 Cada una tiene su `*_reparar_*.sql`.
+
+## Repetir la demo con aserciones
+
+Desde `logistpulse/`, con Python y `psycopg2-binary` instalados:
+
+```powershell
+python deberes/bases-de-datos/ci/verify_demo.py --out ../evidencias/nueva-ejecucion
+```
+
+Comprueba inicio, cuatro fallas aisladas, cada reparación, privilegios con conexión
+real `lp_agent`, autoaprobación sobre una fila pendiente real y gate final. Las
+pruebas de privilegios se revierten; el caso de recepción conserva ajustes de
+compensación. La demo de cliente vuelve a retirar únicamente el mapeo sintético
+del fixture para que también funcione al repetirla. Si se interrumpe el proceso,
+ejecutar los cuatro archivos de reparación antes de volver a empezar.
+
+`06_autoaprobacion_agente.sql` crea y revierte una propuesta temporal; ya no depende
+de que haya propuestas pendientes de una sesión anterior. Los errores mostrados
+por 05 y 06 son deliberados y sus scripts permiten continuar; para validación
+automática con aserciones usar `verify_demo.py`.
+
+La aceptación de propuestas puede mostrar 0 % o sin datos en una base nueva.
+El 50 % que aparece en capturas anteriores corresponde a aquella sesión.
