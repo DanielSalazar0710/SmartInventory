@@ -1,0 +1,30 @@
+[
+  {
+    "bias": -0.25,
+    "review_days": 5,
+    "shortage_pct": 12.0,
+    "failed_pct": 31.0,
+    "savings_month": 214
+  },
+  {
+    "bias": -0.1,
+    "review_days": 5,
+    "shortage_pct": 6.3,
+    "failed_pct": 32.8,
+    "savings_month": 237
+  },
+  {
+    "bias": 0,
+    "review_days": 5,
+    "shortage_pct": 4.0,
+    "failed_pct": 28.2,
+    "savings_month": 10
+  },
+  {
+    "bias": -0.25,
+    "review_days": 2,
+    "shortage_pct": 1.0,
+    "failed_pct": 26.3,
+    "savings_month": 142
+  }
+]

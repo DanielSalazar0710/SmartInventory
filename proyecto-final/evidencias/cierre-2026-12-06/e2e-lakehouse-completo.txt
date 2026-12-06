@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\salaz\SmartInventory\proyecto-final\logistpulse\deberes\bases-de-datos\ci\e2e_pg.py", line 65, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\salaz\SmartInventory\proyecto-final\logistpulse\deberes\bases-de-datos\ci\e2e_pg.py", line 30, in main
+    assert prio.priority_of("Supermaxi Cumbayá") == 3.0, "CORPORATE debe valer 3"   # Cliente 001 del seed mínimo
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CORPORATE debe valer 3

@@ -1,0 +1,156 @@
+{
+  "verified_utc": "2026-12-06T19:53:10.438215+00:00",
+  "postgres": "PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+  "counts": {
+    "sku": 12,
+    "conteos": 13,
+    "compras": 2,
+    "packing": 2,
+    "dw": 3869
+  },
+  "priorities": [
+    [
+      "Farmacia Cruz Azul",
+      "PYME",
+      "2"
+    ],
+    [
+      "Ferretería La 10",
+      "RETAIL",
+      "1"
+    ],
+    [
+      "Minimarket La Floresta",
+      "RETAIL",
+      "1"
+    ],
+    [
+      "Supermaxi Cumbayá",
+      "PYME",
+      "2"
+    ]
+  ],
+  "final_gate": [
+    [
+      "2026-12-06 19:49:40.977550+00:00",
+      "dq_01_map_orphan",
+      "OK",
+      0
+    ],
+    [
+      "2026-12-06 19:49:40.977550+00:00",
+      "dq_02_pending_stale",
+      "OK",
+      0
+    ],
+    [
+      "2026-12-06 19:49:40.977550+00:00",
+      "dq_03_audit_proposal_gap",
+      "OK",
+      0
+    ],
+    [
+      "2026-12-06 19:49:40.977550+00:00",
+      "dq_04_priority_completeness",
+      "OK",
+      0
+    ],
+    [
+      "2026-12-06 19:49:40.977550+00:00",
+      "dq_05_validity_battery_budget",
+      "OK",
+      0
+    ],
+    [
+      "2026-12-06 19:49:40.977550+00:00",
+      "dq_06_uniqueness_lab_order",
+      "OK",
+      0
+    ],
+    [
+      "2026-12-06 19:49:40.977550+00:00",
+      "dq_07_completeness_ingest_customer",
+      "OK",
+      0
+    ],
+    [
+      "2026-12-06 19:49:40.977550+00:00",
+      "dq_08_stock_vs_movements",
+      "OK",
+      0
+    ],
+    [
+      "2026-12-06 19:49:40.977550+00:00",
+      "dq_09_po_received_without_receipt",
+      "OK",
+      0
+    ],
+    [
+      "2026-12-06 19:49:40.977550+00:00",
+      "dq_10_packing_integrity",
+      "OK",
+      0
+    ],
+    [
+      "2026-12-06 19:49:40.977550+00:00",
+      "dq_11_stock_freshness",
+      "OK",
+      0
+    ],
+    [
+      "2026-12-06 19:49:40.977550+00:00",
+      "dq_12_inventory_physical_accuracy",
+      "OK",
+      0
+    ],
+    [
+      "2026-12-06 19:49:40.977550+00:00",
+      "dq_13_po_overdue_in_transit",
+      "OK",
+      0
+    ]
+  ],
+  "sensitivity": [
+    {
+      "bias": -0.25,
+      "review_days": 5,
+      "shortage_pct": 12.0,
+      "failed_pct": 31.0,
+      "savings_month": 214
+    },
+    {
+      "bias": -0.1,
+      "review_days": 5,
+      "shortage_pct": 6.3,
+      "failed_pct": 32.8,
+      "savings_month": 237
+    },
+    {
+      "bias": 0,
+      "review_days": 5,
+      "shortage_pct": 4.0,
+      "failed_pct": 28.2,
+      "savings_month": 10
+    },
+    {
+      "bias": -0.25,
+      "review_days": 2,
+      "shortage_pct": 1.0,
+      "failed_pct": 26.3,
+      "savings_month": 142
+    }
+  ],
+  "slides": 16,
+  "source_hashes": {
+    "Informe_ProyectoFinal_LogistPulse.pdf": "c67e8625a23f07062ad4e79039bfb003fb90d2605a941e5db8339959b15a75a5",
+    "Presentacion_ProyectoFinal_LogistPulse.pptx": "02ab6caadf92b01ac920ea6617eff29d9088e76f604ae6e58f459b80ffcf4da2",
+    "DECLARACION_USO_IA.md": "6ac1ee898f830904ff98d9230fdfed4b88cda1d6ce2eee2d811a0fedcfb599e9"
+  },
+  "result": "PASS",
+  "limitations": [
+    "E2E de seed mínimo no pasa sobre maestro completo",
+    "Gate no conectado al agente",
+    "Auditoría no obligatoria",
+    "Aprobadores suplantables"
+  ]
+}

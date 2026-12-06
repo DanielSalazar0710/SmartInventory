@@ -1,0 +1,13 @@
+ Container logistpulse-final-postgres-1 Running 
+ Container logistpulse-final-minio-1 Running 
+ Container logistpulse-final-minio-1 Waiting 
+ Container logistpulse-final-minio-1 Healthy 
+ Container logistpulse-final-minio-init-1 Starting 
+ Container logistpulse-final-minio-init-1 Started 
+ Container logistpulse-final-minio-init-1 Waiting 
+ Container logistpulse-final-postgres-1 Waiting 
+ Container logistpulse-final-minio-init-1 Exited 
+ Container logistpulse-final-postgres-1 Healthy 
+ Container logistpulse-final-ml-run-4bc03a1aeb66 Creating 
+ Container logistpulse-final-ml-run-4bc03a1aeb66 Created 
+[ml] hgb-20261206-1942: AUC=0.694 tasa de atraso=15.4% | despachos puntuados en tránsito=31

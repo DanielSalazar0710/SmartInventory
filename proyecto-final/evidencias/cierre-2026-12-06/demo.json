@@ -1,0 +1,66 @@
+{
+  "started_utc": "2026-12-06T19:45:53.840298+00:00",
+  "runs": [
+    {
+      "label": "inicio",
+      "failed": [],
+      "exit_code": 0
+    },
+    {
+      "label": "01-falla",
+      "failed": [
+        "dq_12"
+      ],
+      "exit_code": 1
+    },
+    {
+      "label": "01-reparado",
+      "failed": [],
+      "exit_code": 0
+    },
+    {
+      "label": "02-falla",
+      "failed": [
+        "dq_08",
+        "dq_12"
+      ],
+      "exit_code": 1
+    },
+    {
+      "label": "02-reparado",
+      "failed": [],
+      "exit_code": 0
+    },
+    {
+      "label": "03-falla",
+      "failed": [
+        "dq_07"
+      ],
+      "exit_code": 1
+    },
+    {
+      "label": "03-reparado",
+      "failed": [],
+      "exit_code": 0
+    },
+    {
+      "label": "04-falla",
+      "failed": [
+        "dq_13"
+      ],
+      "exit_code": 1
+    },
+    {
+      "label": "04-reparado",
+      "failed": [],
+      "exit_code": 0
+    },
+    {
+      "label": "final",
+      "failed": [],
+      "exit_code": 0
+    }
+  ],
+  "elapsed_seconds": 41.11,
+  "status": "PASS"
+}

@@ -1,0 +1,5 @@
+CONTAINER                        REPOSITORY          TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+logistpulse-final-grafana-1      grafana/grafana     11.2.0              linux/amd64         408afb9726de        635MB               2 years ago
+logistpulse-final-minio-1        pgsty/minio         latest              linux/amd64         b6bfe7239bfc        216MB               4 months ago
+logistpulse-final-minio-init-1   pgsty/mc            latest              linux/amd64         13d9d56bbcf9        76.8MB              3 hours ago
+logistpulse-final-postgres-1     postgres            16-alpine           linux/amd64         cf78e76683b9        419MB               3 months ago

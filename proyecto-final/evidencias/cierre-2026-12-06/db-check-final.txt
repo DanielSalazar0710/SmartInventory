@@ -1,0 +1,15 @@
+OK     dq_01_map_orphan.sql
+OK     dq_02_pending_stale.sql
+OK     dq_03_audit_proposal_gap.sql
+OK     dq_04_priority_completeness.sql
+OK     dq_05_validity_battery_budget.sql
+OK     dq_06_uniqueness_lab_order.sql
+OK     dq_07_completeness_ingest_customer.sql
+OK     dq_08_stock_vs_movements.sql
+OK     dq_09_po_received_without_receipt.sql
+OK     dq_10_packing_integrity.sql
+OK     dq_11_stock_freshness.sql
+OK     dq_12_inventory_physical_accuracy.sql
+OK     dq_13_po_overdue_in_transit.sql
+
+13 de 13 controles en OK

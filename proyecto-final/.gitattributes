@@ -1,0 +1,4 @@
+# Conservar los bytes de los entregables al clonar en Windows.
+*.pdf binary
+*.pptx binary
+*.png binary

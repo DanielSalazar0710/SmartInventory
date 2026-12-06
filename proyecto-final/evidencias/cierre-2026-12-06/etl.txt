@@ -1,0 +1,13 @@
+ Container logistpulse-final-minio-1 Running 
+ Container logistpulse-final-postgres-1 Running 
+ Container logistpulse-final-minio-1 Waiting 
+ Container logistpulse-final-minio-1 Healthy 
+ Container logistpulse-final-minio-init-1 Starting 
+ Container logistpulse-final-minio-init-1 Started 
+ Container logistpulse-final-minio-init-1 Waiting 
+ Container logistpulse-final-postgres-1 Waiting 
+ Container logistpulse-final-postgres-1 Healthy 
+ Container logistpulse-final-minio-init-1 Exited 
+ Container logistpulse-final-etl-run-99e294e825a2 Creating 
+ Container logistpulse-final-etl-run-99e294e825a2 Created 
+[etl] staging(zonas=10, sla=4, clima=459) -> dw.fact_shipment=3869 (entregados=3754, en tránsito=31) -> parquet curated filas=3869

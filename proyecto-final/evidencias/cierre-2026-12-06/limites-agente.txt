@@ -1,0 +1,12 @@
+2026-12-06T19:47:55.811571+00:00
+LÍMITES CONOCIDOS: observaciones de riesgo, no certificación de seguridad.
+BRECHA GATE: DQ-12 falla y agent.plan() devuelve propuesta: e0697f5af496
+[audit] sumidero falló: decisión rechazada: "intruso-cierre-no-registrado" no es un aprobador registrado y activo
+CONTEXT:  PL/pgSQL function fn_check_approver() line 5 at RAISE
+
+[audit] sumidero falló: new row for relation "proposal" violates check constraint "proposal_check1"
+DETAIL:  Failing row contains (e0697f5af496, 2026-12-06 19:47:55.956644+00, AMR-01, {LP-DEMO05,LP-DEMO01,LP-DEMO03,LP-DEMO02,LP-DEMO04}, 42, 80, 100, brute_force, t, rule, EXECUTED, null, 5 pedidos por prioridad que caben en la batería de AMR-01).
+
+BRECHA AUDITORÍA: memoria= EXECUTED ; PostgreSQL= ('PENDING_APPROVAL', None) ; actuador=dry-run
+BRECHA IDENTIDAD: lp_agent puede declarar un aprobador registrado; ROLLBACK.
+Límites reproducidos; fixture cerrado como REJECTED por ci.bot; inventario reparado.

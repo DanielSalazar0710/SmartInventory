@@ -1,0 +1,46 @@
+> SIMULACIÓN con supuestos explícitos (decision_lab/assumptions.json). Los ahorros NO son reales hasta usar datos de operación.
+
+### Cadena completa · escenario «normal»  (20 días simulados, semilla 1)
+
+| Paso | Falta de producto | Error de empaque | Fallidos de despacho | **Fallidos totales** | SLA a tiempo | Cajas/pedido (llenado) | Cobertura (días) | Horas-persona/día | Costo/día (USD) | Ahorro/mes vs manual |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 · todo manual | 12.0 % | 2.3 % | 16.7 % | **31.0 %** | 84.8 % | 1.62 (68 %) | 2.5 | 5.0 | 166 | +0 |
+| 1 · + reposición con punto de pedido | 0.2 % | 3.0 % | 22.0 % | **25.2 %** | 96.0 % | 1.65 (69 %) | 3.7 | 5.7 | 156 | +214 |
+| 2 · + packing optimizado | 0.2 % | 1.0 % | 23.5 % | **24.7 %** | 96.3 % | 1.64 (69 %) | 3.7 | 3.8 | 145 | +448 |
+| 3 · + despacho optimizado | 0.2 % | 1.0 % | 0.5 % | **1.7 %** | 99.7 % | 1.64 (69 %) | 3.7 | 2.3 | 83 | +1,811 |
+
+Costo/día por componente (USD): movimiento 20.6 · retrabajo 0.9 · penalidad_sla 0.4 · personal_planificacion 3.5 · inventario 16.5 · compras 13.8 · empaque 26.8 · reposicion_personal 0.3 · quiebres 0.4  (último paso) 
+
+### Cadena completa · escenario «pico»  (20 días simulados, semilla 1)
+
+| Paso | Falta de producto | Error de empaque | Fallidos de despacho | **Fallidos totales** | SLA a tiempo | Cajas/pedido (llenado) | Cobertura (días) | Horas-persona/día | Costo/día (USD) | Ahorro/mes vs manual |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 · todo manual | 10.2 % | 2.3 % | 25.3 % | **37.8 %** | 78.1 % | 1.59 (68 %) | 2.4 | 10.1 | 359 | +0 |
+| 1 · + reposición con punto de pedido | 0.0 % | 2.8 % | 29.2 % | **32.1 %** | 85.2 % | 1.61 (68 %) | 3.6 | 11.3 | 343 | +361 |
+| 2 · + packing optimizado | 0.0 % | 0.8 % | 27.1 % | **27.9 %** | 88.2 % | 1.60 (69 %) | 3.6 | 7.5 | 302 | +1,252 |
+| 3 · + despacho optimizado | 0.0 % | 0.8 % | 0.4 % | **1.2 %** | 99.6 % | 1.60 (69 %) | 3.6 | 4.0 | 137 | +4,894 |
+
+Costo/día por componente (USD): movimiento 29.6 · retrabajo 1.5 · penalidad_sla 1.0 · personal_planificacion 4.2 · inventario 32.7 · compras 15.2 · empaque 51.9 · reposicion_personal 0.4 · quiebres 0.0  (último paso) 
+
+### Cadena completa · escenario «flota_reducida»  (20 días simulados, semilla 1)
+
+| Paso | Falta de producto | Error de empaque | Fallidos de despacho | **Fallidos totales** | SLA a tiempo | Cajas/pedido (llenado) | Cobertura (días) | Horas-persona/día | Costo/día (USD) | Ahorro/mes vs manual |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 · todo manual | 12.0 % | 2.3 % | 17.2 % | **31.5 %** | 80.0 % | 1.62 (68 %) | 2.5 | 5.0 | 171 | +0 |
+| 1 · + reposición con punto de pedido | 0.2 % | 3.0 % | 19.3 % | **22.5 %** | 90.5 % | 1.65 (69 %) | 3.7 | 5.7 | 156 | +329 |
+| 2 · + packing optimizado | 0.2 % | 1.0 % | 18.5 % | **19.7 %** | 92.8 % | 1.64 (69 %) | 3.7 | 3.8 | 139 | +699 |
+| 3 · + despacho optimizado | 0.2 % | 1.0 % | 0.5 % | **1.7 %** | 98.7 % | 1.64 (69 %) | 3.7 | 2.2 | 83 | +1,926 |
+
+Costo/día por componente (USD): movimiento 19.5 · retrabajo 0.9 · penalidad_sla 1.6 · personal_planificacion 3.3 · inventario 16.5 · compras 13.8 · empaque 26.8 · reposicion_personal 0.3 · quiebres 0.4  (último paso) 
+
+### Cadena completa · escenario «manual_sin_errores»  (20 días simulados, semilla 1)
+
+| Paso | Falta de producto | Error de empaque | Fallidos de despacho | **Fallidos totales** | SLA a tiempo | Cajas/pedido (llenado) | Cobertura (días) | Horas-persona/día | Costo/día (USD) | Ahorro/mes vs manual |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 · todo manual | 12.0 % | 2.3 % | 0.0 % | **14.3 %** | 87.0 % | 1.62 (68 %) | 2.5 | 5.0 | 131 | +0 |
+| 1 · + reposición con punto de pedido | 0.2 % | 3.0 % | 0.0 % | **3.2 %** | 98.2 % | 1.65 (69 %) | 3.7 | 5.7 | 111 | +439 |
+| 2 · + packing optimizado | 0.2 % | 1.0 % | 0.0 % | **1.2 %** | 99.2 % | 1.64 (69 %) | 3.7 | 3.8 | 97 | +744 |
+| 3 · + despacho optimizado | 0.2 % | 1.0 % | 0.5 % | **1.7 %** | 99.7 % | 1.64 (69 %) | 3.7 | 2.3 | 83 | +1,045 |
+
+Costo/día por componente (USD): movimiento 20.6 · retrabajo 0.9 · penalidad_sla 0.4 · personal_planificacion 3.5 · inventario 16.5 · compras 13.8 · empaque 26.8 · reposicion_personal 0.3 · quiebres 0.4  (último paso) 
+

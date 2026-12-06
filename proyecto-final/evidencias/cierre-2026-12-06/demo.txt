@@ -1,0 +1,285 @@
+EJECUCIÓN TÉCNICA AUTOMÁTICA; datos sintéticos; no ensayo oral.
+2026-12-06T19:45:53.840298+00:00
+
+GATE inicio; predicción: 13 OK
+OK     dq_01_map_orphan.sql
+OK     dq_02_pending_stale.sql
+OK     dq_03_audit_proposal_gap.sql
+OK     dq_04_priority_completeness.sql
+OK     dq_05_validity_battery_budget.sql
+OK     dq_06_uniqueness_lab_order.sql
+OK     dq_07_completeness_ingest_customer.sql
+OK     dq_08_stock_vs_movements.sql
+OK     dq_09_po_received_without_receipt.sql
+OK     dq_10_packing_integrity.sql
+OK     dq_11_stock_freshness.sql
+OK     dq_12_inventory_physical_accuracy.sql
+OK     dq_13_po_overdue_in_transit.sql
+
+13 de 13 controles en OK
+ 
+
+SQL: demo/01_romper_recepcion_duplicada.sql
+[('SKU-01', 102, 72, 30)]
+
+GATE 01-falla; predicción: ['dq_12']
+OK     dq_01_map_orphan.sql
+OK     dq_02_pending_stale.sql
+OK     dq_03_audit_proposal_gap.sql
+OK     dq_04_priority_completeness.sql
+OK     dq_05_validity_battery_budget.sql
+OK     dq_06_uniqueness_lab_order.sql
+OK     dq_07_completeness_ingest_customer.sql
+OK     dq_08_stock_vs_movements.sql
+OK     dq_09_po_received_without_receipt.sql
+OK     dq_10_packing_integrity.sql
+OK     dq_11_stock_freshness.sql
+FALLA  dq_12_inventory_physical_accuracy.sql
+         SKU-01|102|72|30|41.7
+OK     dq_13_po_overdue_in_transit.sql
+
+1 control(es) en falla
+ 
+dq_12_inventory_physical_accuracy [('SKU-01', 102, 72, 30, Decimal('41.7'))]
+
+SQL: demo/01_reparar_recepcion_duplicada.sql
+[('SKU-01', 72, 72, 0)]
+
+GATE 01-reparado; predicción: 13 OK
+OK     dq_01_map_orphan.sql
+OK     dq_02_pending_stale.sql
+OK     dq_03_audit_proposal_gap.sql
+OK     dq_04_priority_completeness.sql
+OK     dq_05_validity_battery_budget.sql
+OK     dq_06_uniqueness_lab_order.sql
+OK     dq_07_completeness_ingest_customer.sql
+OK     dq_08_stock_vs_movements.sql
+OK     dq_09_po_received_without_receipt.sql
+OK     dq_10_packing_integrity.sql
+OK     dq_11_stock_freshness.sql
+OK     dq_12_inventory_physical_accuracy.sql
+OK     dq_13_po_overdue_in_transit.sql
+
+13 de 13 controles en OK
+ 
+
+SQL: demo/02_romper_saldo_sin_movimiento.sql
+
+GATE 02-falla; predicción: ['dq_08', 'dq_12']
+OK     dq_01_map_orphan.sql
+OK     dq_02_pending_stale.sql
+OK     dq_03_audit_proposal_gap.sql
+OK     dq_04_priority_completeness.sql
+OK     dq_05_validity_battery_budget.sql
+OK     dq_06_uniqueness_lab_order.sql
+OK     dq_07_completeness_ingest_customer.sql
+FALLA  dq_08_stock_vs_movements.sql
+         SKU-04|54|36
+OK     dq_09_po_received_without_receipt.sql
+OK     dq_10_packing_integrity.sql
+OK     dq_11_stock_freshness.sql
+FALLA  dq_12_inventory_physical_accuracy.sql
+         SKU-04|54|36|18|50.0
+OK     dq_13_po_overdue_in_transit.sql
+
+2 control(es) en falla
+ 
+dq_08_stock_vs_movements [('SKU-04', 54, 36)]
+dq_12_inventory_physical_accuracy [('SKU-04', 54, 36, 18, Decimal('50.0'))]
+
+SQL: demo/02_reparar_saldo_sin_movimiento.sql
+
+GATE 02-reparado; predicción: 13 OK
+OK     dq_01_map_orphan.sql
+OK     dq_02_pending_stale.sql
+OK     dq_03_audit_proposal_gap.sql
+OK     dq_04_priority_completeness.sql
+OK     dq_05_validity_battery_budget.sql
+OK     dq_06_uniqueness_lab_order.sql
+OK     dq_07_completeness_ingest_customer.sql
+OK     dq_08_stock_vs_movements.sql
+OK     dq_09_po_received_without_receipt.sql
+OK     dq_10_packing_integrity.sql
+OK     dq_11_stock_freshness.sql
+OK     dq_12_inventory_physical_accuracy.sql
+OK     dq_13_po_overdue_in_transit.sql
+
+13 de 13 controles en OK
+ 
+
+SQL: demo/03_romper_cliente_sin_mapear.sql
+
+GATE 03-falla; predicción: ['dq_07']
+OK     dq_01_map_orphan.sql
+OK     dq_02_pending_stale.sql
+OK     dq_03_audit_proposal_gap.sql
+OK     dq_04_priority_completeness.sql
+OK     dq_05_validity_battery_budget.sql
+OK     dq_06_uniqueness_lab_order.sql
+FALLA  dq_07_completeness_ingest_customer.sql
+         LP-DEMO99|Minimarket La Floresta
+OK     dq_08_stock_vs_movements.sql
+OK     dq_09_po_received_without_receipt.sql
+OK     dq_10_packing_integrity.sql
+OK     dq_11_stock_freshness.sql
+OK     dq_12_inventory_physical_accuracy.sql
+OK     dq_13_po_overdue_in_transit.sql
+
+1 control(es) en falla
+ 
+dq_07_completeness_ingest_customer [('LP-DEMO99', 'Minimarket La Floresta')]
+
+SQL: demo/03_reparar_cliente_sin_mapear.sql
+
+GATE 03-reparado; predicción: 13 OK
+OK     dq_01_map_orphan.sql
+OK     dq_02_pending_stale.sql
+OK     dq_03_audit_proposal_gap.sql
+OK     dq_04_priority_completeness.sql
+OK     dq_05_validity_battery_budget.sql
+OK     dq_06_uniqueness_lab_order.sql
+OK     dq_07_completeness_ingest_customer.sql
+OK     dq_08_stock_vs_movements.sql
+OK     dq_09_po_received_without_receipt.sql
+OK     dq_10_packing_integrity.sql
+OK     dq_11_stock_freshness.sql
+OK     dq_12_inventory_physical_accuracy.sql
+OK     dq_13_po_overdue_in_transit.sql
+
+13 de 13 controles en OK
+ 
+
+SQL: demo/04_romper_compra_vencida.sql
+
+GATE 04-falla; predicción: ['dq_13']
+OK     dq_01_map_orphan.sql
+OK     dq_02_pending_stale.sql
+OK     dq_03_audit_proposal_gap.sql
+OK     dq_04_priority_completeness.sql
+OK     dq_05_validity_battery_budget.sql
+OK     dq_06_uniqueness_lab_order.sql
+OK     dq_07_completeness_ingest_customer.sql
+OK     dq_08_stock_vs_movements.sql
+OK     dq_09_po_received_without_receipt.sql
+OK     dq_10_packing_integrity.sql
+OK     dq_11_stock_freshness.sql
+OK     dq_12_inventory_physical_accuracy.sql
+FALLA  dq_13_po_overdue_in_transit.sql
+         2|SKU-04|20|2026-12-01 19:46:22.332036+00|2
+
+1 control(es) en falla
+ 
+dq_13_po_overdue_in_transit [(2, 'SKU-04', 20, datetime.datetime(2026, 12, 1, 19, 46, 22, 332036, tzinfo=datetime.timezone.utc), 2)]
+
+SQL: demo/04_reparar_compra_vencida.sql
+
+GATE 04-reparado; predicción: 13 OK
+OK     dq_01_map_orphan.sql
+OK     dq_02_pending_stale.sql
+OK     dq_03_audit_proposal_gap.sql
+OK     dq_04_priority_completeness.sql
+OK     dq_05_validity_battery_budget.sql
+OK     dq_06_uniqueness_lab_order.sql
+OK     dq_07_completeness_ingest_customer.sql
+OK     dq_08_stock_vs_movements.sql
+OK     dq_09_po_received_without_receipt.sql
+OK     dq_10_packing_integrity.sql
+OK     dq_11_stock_freshness.sql
+OK     dq_12_inventory_physical_accuracy.sql
+OK     dq_13_po_overdue_in_transit.sql
+
+13 de 13 controles en OK
+ 
+
+PRIVILEGIOS: conexión real lp_agent, cada intento se revierte
+RECHAZO esperado 42501: permission denied for table audit_event
+RECHAZO esperado 42501: permission denied for table audit_event
+RECHAZO esperado 42501: permission denied for table proposal
+RECHAZO esperado 42501: permission denied for schema inv
+INSERT permitido: 1 fila (sin SELECT ni RETURNING)
+RECHAZO esperado P0001: inv.stock_movement es de solo inserción: compense con un movimiento nuevo
+AUTOAPROBACIÓN rechazada con fila pendiente real: decisión rechazada: "lp_agent" no es un aprobador registrado y activo
+
+GATE final; predicción: 13 OK
+OK     dq_01_map_orphan.sql
+OK     dq_02_pending_stale.sql
+OK     dq_03_audit_proposal_gap.sql
+OK     dq_04_priority_completeness.sql
+OK     dq_05_validity_battery_budget.sql
+OK     dq_06_uniqueness_lab_order.sql
+OK     dq_07_completeness_ingest_customer.sql
+OK     dq_08_stock_vs_movements.sql
+OK     dq_09_po_received_without_receipt.sql
+OK     dq_10_packing_integrity.sql
+OK     dq_11_stock_freshness.sql
+OK     dq_12_inventory_physical_accuracy.sql
+OK     dq_13_po_overdue_in_transit.sql
+
+13 de 13 controles en OK
+ 
+{
+  "started_utc": "2026-12-06T19:45:53.840298+00:00",
+  "runs": [
+    {
+      "label": "inicio",
+      "failed": [],
+      "exit_code": 0
+    },
+    {
+      "label": "01-falla",
+      "failed": [
+        "dq_12"
+      ],
+      "exit_code": 1
+    },
+    {
+      "label": "01-reparado",
+      "failed": [],
+      "exit_code": 0
+    },
+    {
+      "label": "02-falla",
+      "failed": [
+        "dq_08",
+        "dq_12"
+      ],
+      "exit_code": 1
+    },
+    {
+      "label": "02-reparado",
+      "failed": [],
+      "exit_code": 0
+    },
+    {
+      "label": "03-falla",
+      "failed": [
+        "dq_07"
+      ],
+      "exit_code": 1
+    },
+    {
+      "label": "03-reparado",
+      "failed": [],
+      "exit_code": 0
+    },
+    {
+      "label": "04-falla",
+      "failed": [
+        "dq_13"
+      ],
+      "exit_code": 1
+    },
+    {
+      "label": "04-reparado",
+      "failed": [],
+      "exit_code": 0
+    },
+    {
+      "label": "final",
+      "failed": [],
+      "exit_code": 0
+    }
+  ],
+  "elapsed_seconds": 41.11,
+  "status": "PASS"
+}

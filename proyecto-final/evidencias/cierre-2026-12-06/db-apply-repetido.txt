@@ -1,0 +1,12 @@
+>> 10_proposal_stop.sql
+>> 11_mart_agent.sql
+>> 12_lab_ingest.sql
+>> 14_inventory_chain.sql
+>> 15_inventory_seed.sql
+>> 16_proposal_stop_sync.sql
+>> 17_cycle_count.sql
+>> 18_dq_history.sql
+>> 19_kpi_baseline.sql
+>> 20_approver_registry.sql
+>> 13_privilege_tests.sql
+Esquema aplicado sin errores.

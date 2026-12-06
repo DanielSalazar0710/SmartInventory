@@ -1,0 +1,5 @@
+NAME                             IMAGE                    COMMAND                  SERVICE      CREATED         STATUS                     PORTS
+logistpulse-final-grafana-1      grafana/grafana:11.2.0   "/run.sh"                grafana      9 minutes ago   Up 9 minutes               0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+logistpulse-final-minio-1        pgsty/minio:latest       "/usr/bin/docker-ent…"   minio        9 minutes ago   Up 9 minutes (healthy)     0.0.0.0:9000-9001->9000-9001/tcp, [::]:9000-9001->9000-9001/tcp
+logistpulse-final-minio-init-1   pgsty/mc:latest          "/bin/sh -c 'mc alia…"   minio-init   9 minutes ago   Exited (0) 7 minutes ago   
+logistpulse-final-postgres-1     postgres:16-alpine       "docker-entrypoint.s…"   postgres     9 minutes ago   Up 9 minutes (healthy)     0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
