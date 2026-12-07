@@ -87,3 +87,15 @@ proyecto-final/
 ├─ notas/            notas de exposición por bloque
 ├─ CAMBIOS.md · GUIA_DEMO.md · DECLARACION_USO_IA.md
 ```
+
+## Decisiones del modelo
+
+### Normalización de las paradas de una propuesta
+
+`agent.proposal` almacena los códigos de pedido en `order_codes[]`. Como esa columna contiene varios valores para una misma propuesta, se separaron las paradas en `agent.proposal_stop`: una fila por pedido, con `stop_seq` para conservar el orden. La clave primaria compuesta `(proposal_id, stop_seq)` identifica cada parada; la clave foránea la vincula con su propuesta. Esto permite consultar cada pedido y su posición como filas individuales, en vez de tratar el arreglo como un único valor.
+
+`10_proposal_stop.sql` crea la tabla y migra las propuestas existentes usando la posición original de cada código. `16_proposal_stop_sync.sql` añade un trigger `AFTER INSERT` para registrar las paradas de las propuestas nuevas y vuelve a cargar las existentes. La función usa `SECURITY DEFINER` y revoca la ejecución pública para que el agente no necesite permiso directo de escritura sobre `agent.proposal_stop`.
+
+### Referencia a `master.customer`
+
+No se agregó una clave foránea directa hacia `master.customer` porque el seed trunca esa tabla durante la carga. DQ-01, DQ-04 y DQ-07 revisan las correspondencias y los datos necesarios para los registros evaluados. Estos controles ayudan a detectar referencias o datos faltantes, pero no son una restricción referencial aplicada automáticamente en cada escritura. Tampoco garantizan que una correspondencia comercial sea correcta: por ejemplo, una relación existente podría asignar Supermaxi a PYME.
