@@ -17,8 +17,11 @@ $BD = "deberes\bases-de-datos"
 
 function Invoke-Sql([string]$ruta, [switch]$silencioso) {
     $sql = Get-Content -Raw -Encoding UTF8 $ruta
-    if ($silencioso) { $sql | docker compose exec -T postgres psql -U lp -d logistpulse -v ON_ERROR_STOP=1 -q -tA 2>&1 }
-    else { $sql | docker compose exec -T postgres psql -U lp -d logistpulse -v ON_ERROR_STOP=1 2>&1 }
+    # Windows PowerShell 5.1 convierte cualquier línea de stderr (p. ej. NOTICE) en error;
+    # aquí se muestra como texto y el resultado real se decide con $LASTEXITCODE.
+    $ErrorActionPreference = "Continue"
+    if ($silencioso) { $sql | docker compose exec -T postgres psql -U lp -d logistpulse -v ON_ERROR_STOP=1 -q -tA 2>&1 | ForEach-Object { "$_" } }
+    else { $sql | docker compose exec -T postgres psql -U lp -d logistpulse -v ON_ERROR_STOP=1 2>&1 | ForEach-Object { "$_" } }
 }
 
 switch ($accion) {
@@ -49,7 +52,8 @@ switch ($accion) {
         }
         $ins = "DO `$`$ BEGIN IF to_regclass('mart_agent.dq_result') IS NOT NULL THEN INSERT INTO mart_agent.dq_result VALUES " + ($valores -join ",") + " ON CONFLICT DO NOTHING; END IF; END `$`$;"
         if ($valores.Count -gt 0) {
-            $ins | docker compose exec -T postgres psql -U lp -d logistpulse -v ON_ERROR_STOP=1 -q 2>&1
+            $ErrorActionPreference = "Continue"
+            $ins | docker compose exec -T postgres psql -U lp -d logistpulse -v ON_ERROR_STOP=1 -q 2>&1 | ForEach-Object { "$_" }
             if ($LASTEXITCODE -ne 0) { throw "No se pudo guardar el historial del gate" }
         }
         if ($fallas -eq 0) { Write-Host "`n13 de 13 controles en OK" -ForegroundColor Green } else { Write-Host "`n$fallas control(es) en falla" -ForegroundColor Red; exit 1 }
