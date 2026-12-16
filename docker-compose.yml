@@ -1,4 +1,4 @@
-name: smart_inventory_deber2
+name: smart_inventory
 services:
   db:
     image: postgres:16

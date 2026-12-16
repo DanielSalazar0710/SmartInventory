@@ -3,7 +3,7 @@
 -- Esquema relacional en PostgreSQL 16: tablas, claves, CHECK, UNIQUE, triggers
 -- de integridad y funciones transaccionales (recepción, reserva FEFO, despacho).
 --
--- Decisión central (ver docs/informe): MODELO HÍBRIDO.
+-- Decisión central: MODELO HÍBRIDO.
 --   * movimiento   = libro (ledger) inmutable, fuente de verdad.
 --   * existencia_lote = balance por (lote, ubicación), derivado y escrito SOLO
 --     por triggers SECURITY DEFINER en la misma transacción que el movimiento.

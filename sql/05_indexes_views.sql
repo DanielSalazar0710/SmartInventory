@@ -1,7 +1,7 @@
 -- =============================================================================
 -- Smart Inventory · 05_indexes_views.sql
 -- Vistas de lectura para el dashboard e índices propuestos.
--- La justificación con planes medidos está en benchmarks/ y en el informe.
+-- La justificación con planes medidos está en benchmarks/ y evidencias/
 -- =============================================================================
 \set ON_ERROR_STOP on
 SET client_min_messages = warning;

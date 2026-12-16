@@ -115,7 +115,7 @@ Dependencias: (id_pedido, nro_linea) → id_producto, cantidad; (id_pedido, id_p
 
 **c) Un caso en 3FN que no está en BCNF: ASIGNACION_PICKING(sku, id_bodega, ubicacion_picking)**
 
-Durante el sprint 1 evaluamos guardar la ubicación de picking fija de cada SKU por bodega. Las reglas eran: cada SKU tiene una sola ubicación de picking por bodega, (sku, id_bodega) → ubicacion_picking, y cada ubicación pertenece a una bodega, ubicacion_picking → id_bodega.
+Evaluamos guardar la ubicación de picking fija de cada SKU por bodega. Las reglas eran: cada SKU tiene una sola ubicación de picking por bodega, (sku, id_bodega) → ubicacion_picking, y cada ubicación pertenece a una bodega, ubicacion_picking → id_bodega.
 
 - Claves candidatas: {sku, id_bodega} y {sku, ubicacion_picking}.
 - Está en 3FN, porque en ubicacion_picking → id_bodega el lado derecho (id_bodega) es primo.
